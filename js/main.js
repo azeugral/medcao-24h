@@ -60,13 +60,11 @@ addEventListener('scroll', rolo, { passive: true }); rolo();
 if (matchMedia('(max-width:760px)').matches) $$('.mais').forEach(d => d.open = false);
 $$('[data-serv]').forEach(a => a.addEventListener('click', () => { const r = $(`[name=servico][value="${a.dataset.serv}"]`); if (r) r.checked = true; }));
 
-/* entradas e mascotes */
+/* entradas */
 if ('IntersectionObserver' in window && !calmo) {
   raiz.classList.add('anima');
   const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.cab,.s,.sinais,.duo,.equipe article,.duo2>*').forEach(e => { e.classList.add('entra'); o.observe(e); });
-  const p = $('#pets'), op = new IntersectionObserver(([e]) => { if (e.isIntersecting) { op.disconnect(); const i = new Image(); i.src = p.dataset.anim; i.decode().then(() => p.src = i.src).catch(() => {}); } }, { rootMargin: '600px' });
-  op.observe(p);
 }
 
 /* contato */

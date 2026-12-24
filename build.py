@@ -51,8 +51,8 @@ html=f'''<!doctype html>
 <meta name="theme-color" content="#fff8ee">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple.png">
 <link rel="preload" href="fonts/m800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2">
-<script src="js/hora.js?v=2"></script>
+<link rel="stylesheet" href="css/site.css?v=3">
+<script src="js/hora.js?v=3"></script>
 </head><body>
 <a class="pular" href="#servicos">Ir para o conteúdo</a>
 <header class="nav" id="nav"><div class="wrap nav-in">
@@ -110,8 +110,6 @@ html=f'''<!doctype html>
  <div class="vozes"><h3>Quem já é paciente do Dr. Pabulo</h3><blockquote>Clínica excelente, veterinário Pabulo um grande profissional, super recomendo</blockquote><blockquote>Ótimos profissionais, e um ambiente aconchegante</blockquote><blockquote>Dr Pabulo e Dra Viviani sempre cuidaram das minhas crianças com amor.</blockquote><p>Avaliações no Google da MedCão Saúde Animal.</p></div>
 </div></section>
 
-<section class="pets"><div class="wrap"><h2>Cuidado completo, amor incondicional</h2><img id="pets" src="img/pets.webp" data-anim="img/pets-anim.webp" alt="O cachorro e o gato da MedCão, sentados lado a lado" width="1120" height="560"></div></section>
-
 <section class="sec pessego" id="marcar"><div class="wrap duo2">
  <div class="agenda-t"><h2>Agende o atendimento</h2>
  <ol class="passos"><li><b>Conte sobre o pet</b><span>Quem é o paciente e do que ele precisa.</span></li><li><b>Envie pelo WhatsApp</b><span>A mensagem já sai pronta, é só tocar em enviar.</span></li><li><b>Receba o horário</b><span>A equipe confirma na mesma conversa.</span></li></ol><img src="img/pabulo-gato.webp" alt="Dr. Pabulo com um gato laranja no colo" width="1200" height="900"></div>
@@ -146,6 +144,6 @@ html=f'''<!doctype html>
  <p class="assina">Prévia de apresentação. Ainda não é o site oficial da clínica.<br>Site por <a href="https://lrgz.com.br">L R G Z</a></p>
 </div></footer>
 <div class="barra" id="barra"><a class="bt cta" href="#marcar">Agendar</a><a class="bt claro" href="{MAPS}" target="_blank" rel="noopener">Como chegar</a></div>
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body></html>'''
 open('index.html','w',encoding='utf-8').write(html)
