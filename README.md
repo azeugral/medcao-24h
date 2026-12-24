@@ -5,7 +5,7 @@
 
 ## CONFIRMAR
 - WhatsApp (19) 98221-4298: veio de um post público de outra clínica, não do perfil da MedCão. Não divulgar antes da confirmação.
-- CRMV do Dr. Pabulo; lista final da equipe.
+- Lista final da equipe.
 - Textos dos serviços, do que levar e dos sinais de urgência: revisar com o veterinário.
 - Avaliações citadas são da MedCão Saúde Animal (clínica atual).
 - Fachada: modelo 3D. Letreiro redondo ainda estava coberto na foto; poste, fios e caminhão ficaram de fora; a vizinhança é ilustrativa.

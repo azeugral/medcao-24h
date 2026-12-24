@@ -51,8 +51,8 @@ html=f'''<!doctype html>
 <meta name="theme-color" content="#fff8ee">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple.png">
 <link rel="preload" href="fonts/m800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=8">
-<script src="js/hora.js?v=8"></script>
+<link rel="stylesheet" href="css/site.css?v=9">
+<script src="js/hora.js?v=9"></script>
 </head><body>
 <a class="pular" href="#servicos">Ir para o conteúdo</a>
 <header class="nav" id="nav"><div class="wrap nav-in">
@@ -104,7 +104,7 @@ html=f'''<!doctype html>
 <section class="sec" id="equipe"><div class="wrap">
  <div class="cab"><h2>Quem vai cuidar do seu pet</h2><p>Dois veterinários que você vai conhecer pelo nome.</p></div>
  <div class="equipe">
-  <article><div class="ret foto"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1200" height="1380"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário à frente da MedCão</p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
+  <article><div class="ret foto"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1200" height="1380"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário, CRMV-SP 30.240</p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
   <article><div class="ret foto"><img src="img/julia.webp" alt="Dra. Júlia Nocete sorrindo com um cachorro no colo" width="1200" height="1380"></div><h3>Dra. Júlia Nocete</h3><p class="cargo">Médica-veterinária, CRMV-SP 52.854</p><p>Formada pela UniFAJ em 2020, com experiência em clínica geral de cães e gatos.</p></article>
  </div>
  <div class="vozes"><h3>Quem já é paciente do Dr. Pabulo</h3><blockquote>Clínica excelente, veterinário Pabulo um grande profissional, super recomendo</blockquote><blockquote>Ótimos profissionais, e um ambiente aconchegante</blockquote><blockquote>Dr Pabulo e Dra Viviani sempre cuidaram das minhas crianças com amor.</blockquote><p>Avaliações no Google da MedCão Saúde Animal.</p></div>
@@ -144,6 +144,6 @@ html=f'''<!doctype html>
  <p class="assina">Prévia de apresentação. Ainda não é o site oficial da clínica.<br>Site por <a href="https://lrgz.com.br">L R G Z</a></p>
 </div></footer>
 <div class="barra" id="barra"><a class="bt cta" href="#marcar">Agendar</a><a class="bt claro" href="{MAPS}" target="_blank" rel="noopener">Como chegar</a></div>
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=9"></script>
 </body></html>'''
 open('index.html','w',encoding='utf-8').write(html)
