@@ -8,7 +8,7 @@ const cena = $('#cena'), raiz = document.documentElement, retrato = matchMedia('
 const guarda = {};
 function foto(f) {
   const k = f + (retrato.matches ? '-m' : '-g');
-  if (!guarda[k]) { const i = new Image(); i.alt = ''; i.src = `img/h/${k}.webp`; guarda[k] = i; }
+  if (!guarda[k]) { const i = new Image(); i.alt = ''; i.src = `img/h/${k}.webp?v=10`; guarda[k] = i; }
   return guarda[k];
 }
 const pronta = i => i.decode().catch(() => {});

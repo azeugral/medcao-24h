@@ -51,8 +51,8 @@ html=f'''<!doctype html>
 <meta name="theme-color" content="#fff8ee">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple.png">
 <link rel="preload" href="fonts/m800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=9">
-<script src="js/hora.js?v=9"></script>
+<link rel="stylesheet" href="css/site.css?v=10">
+<script src="js/hora.js?v=10"></script>
 </head><body>
 <a class="pular" href="#servicos">Ir para o conteúdo</a>
 <header class="nav" id="nav"><div class="wrap nav-in">
@@ -144,6 +144,6 @@ html=f'''<!doctype html>
  <p class="assina">Prévia de apresentação. Ainda não é o site oficial da clínica.<br>Site por <a href="https://lrgz.com.br">L R G Z</a></p>
 </div></footer>
 <div class="barra" id="barra"><a class="bt cta" href="#marcar">Agendar</a><a class="bt claro" href="{MAPS}" target="_blank" rel="noopener">Como chegar</a></div>
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=10"></script>
 </body></html>'''
 open('index.html','w',encoding='utf-8').write(html)

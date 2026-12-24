@@ -25,6 +25,6 @@ window.HORA = (() => {
   };
   const f = fase(agora()), em = matchMedia('(max-aspect-ratio:1/1)').matches ? 'm' : 'g';
   document.documentElement.dataset.fase = f.forte;
-  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = `img/h/${f.forte}-${em}.webp`; l.fetchPriority = 'high'; document.head.append(l);
+  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = `img/h/${f.forte}-${em}.webp?v=10`; l.fetchPriority = 'high'; document.head.append(l);
   return { agora, fase };
 })();

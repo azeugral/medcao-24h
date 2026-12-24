@@ -29,7 +29,7 @@ h1{font-size:clamp(34px,min(4.9vw,8.4svh),88px);letter-spacing:-.035em;line-heig
 .nav:not(.on):not(:has([aria-expanded=true])){background:rgb(var(--topo-c))}[data-fase=noite] .nav:not(.on):not(:has([aria-expanded=true])),[data-fase=crepusculo] .nav:not(.on):not(:has([aria-expanded=true])){--vi:#fff}
 .nav{transition:background .4s var(--e),box-shadow .3s}.links a,.menu-bt i{transition:color .4s var(--e),background-color .4s var(--e),background-size .3s var(--e),transform .25s var(--e)}
 .palco{position:relative;flex:1;min-height:0}.cena{position:absolute;left:0;width:100%;height:var(--h);top:max(calc(var(--h)*var(--topo)*-1),calc(100% - var(--h)));opacity:0;transition:opacity .35s}.cena.on{opacity:1}.cena img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}.cena img{transition:opacity 1s}
-@media(max-aspect-ratio:1/1){.hero{min-height:calc(270px + 104vw);--h:200cqw;--topo:.375}}
+@media(max-aspect-ratio:1/1){.hero{min-height:calc(290px + 76vw);--h:200cqw;--topo:.52}}
 .fatos{background:var(--vi);color:#ffe4d6}.fatos ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(24px,3.4vw,64px);padding-block:clamp(26px,2.5vw,42px)}.fatos b{display:block;color:#fff;font-weight:800;font-size:clamp(18px,1.5vw,25px);line-height:1.2;margin-bottom:5px}.fatos span{display:block;line-height:1.45;font-variant-numeric:tabular-nums;text-wrap:pretty}
 /* serviços */
 .serv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.4vw,24px)}.s{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:clamp(12px,1.6vw,32px);padding:clamp(20px,2.4vw,48px) clamp(20px,2.6vw,52px) clamp(20px,2.4vw,48px) clamp(8px,1.2vw,24px);border-radius:4px}
