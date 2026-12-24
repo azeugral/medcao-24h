@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const zap = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 
-/* fachada: a câmera chega uma vez, depois a luz acompanha o relógio */
+/* fachada: a luz acompanha o relógio */
 const cena = $('#cena'), raiz = document.documentElement, retrato = matchMedia('(max-aspect-ratio:1/1)');
 const guarda = {};
 function foto(f) {
@@ -25,20 +25,7 @@ async function ilumina() {
   im.forEach(i => i.isConnected || cena.prepend(i));
   cena.classList.add('on');
 }
-function chega() {
-  const fim = () => { ilumina(); };
-  if (calmo || navigator.connection?.saveData) return fim();
-  const f = HORA.fase(HORA.agora()).forte, v = document.createElement('video');
-  v.muted = v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.src = `video/${f}-${retrato.matches ? 'm' : 'g'}.mp4`; v.className = 'chega';
-  let feito = false;
-  const some = async () => { if (feito) return; feito = true; await ilumina(); v.classList.add('fim'); setTimeout(() => v.remove(), 700); };
-  const espera = setTimeout(some, 1600);
-  v.addEventListener('playing', () => { clearTimeout(espera); if (!feito) cena.classList.add('on'); }, { once: true });
-  v.addEventListener('ended', some); v.addEventListener('error', some);
-  cena.append(v); v.play().catch(some); ilumina.cedo = foto(f);
-}
-chega();
+ilumina();
 setInterval(ilumina, 30000);
 document.addEventListener('visibilitychange', () => document.hidden || ilumina());
 retrato.addEventListener('change', ilumina);

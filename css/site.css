@@ -29,7 +29,7 @@ h1{font-size:clamp(34px,min(4.9vw,8.4svh),88px);letter-spacing:-.035em;line-heig
 :root{--topo-c:255 248 238}[data-fase=crepusculo]{--topo-c:84 66 112}[data-fase=noite]{--topo-c:3 30 54}
 .nav:not(.on):not(:has([aria-expanded=true])){background:rgb(var(--topo-c))}[data-fase=noite] .nav:not(.on):not(:has([aria-expanded=true])),[data-fase=crepusculo] .nav:not(.on):not(:has([aria-expanded=true])){--vi:#fff}
 .nav{transition:background .4s var(--e),box-shadow .3s}.links a,.menu-bt i{transition:color .4s var(--e),background-color .4s var(--e),background-size .3s var(--e),transform .25s var(--e)}
-.palco{position:relative;flex:1;min-height:0}.cena{position:absolute;left:0;width:100%;height:var(--h);top:max(calc(var(--h)*var(--topo)*-1),calc(100% - var(--h)));opacity:0;transition:opacity .35s}.cena.on{opacity:1}.cena img,.cena video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}.cena img{transition:opacity 1s}.chega{z-index:5;transition:opacity .6s}.chega.fim{opacity:0}
+.palco{position:relative;flex:1;min-height:0}.cena{position:absolute;left:0;width:100%;height:var(--h);top:max(calc(var(--h)*var(--topo)*-1),calc(100% - var(--h)));opacity:0;transition:opacity .35s}.cena.on{opacity:1}.cena img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}.cena img{transition:opacity 1s}
 @media(max-aspect-ratio:1/1){.hero{min-height:calc(270px + 104vw);--h:200cqw;--topo:.375}}
 .fatos{background:var(--vi);color:#ffe4d6}.fatos ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(24px,3.4vw,64px);padding-block:clamp(26px,2.5vw,42px)}.fatos b{display:block;color:#fff;font-weight:800;font-size:clamp(18px,1.5vw,25px);line-height:1.2;margin-bottom:5px}.fatos span{display:block;line-height:1.45;font-variant-numeric:tabular-nums;text-wrap:pretty}
 /* serviços */
@@ -54,10 +54,8 @@ form{background:#fff;padding:clamp(20px,2.6vw,48px);border-radius:4px;display:gr
 footer{background:var(--vi);color:#ffe4d6;text-align:center;padding-block:clamp(44px,4.4vw,76px)}footer img{margin:0 auto 20px;width:110px}footer a{color:#fff;text-underline-offset:4px}.redes{display:flex;justify-content:center;gap:28px;margin:12px 0 26px}.redes a{padding:10px 0}.assina{font-size:15px}
 .barra{display:none}
 /* movimento: tudo sobe pouco, em ordem, uma vez só */
-@keyframes sobe{from{opacity:0;transform:translateY(26px)}}
 @keyframes flutua{from{transform:translateY(5px) rotate(-1.2deg)}to{transform:translateY(-7px) rotate(1.2deg)}}
 @keyframes desce{to{transform:translateY(7%)}}
-.h-txt>*{animation:sobe .85s var(--e) both}.h-txt>p{animation-delay:.09s}.h-txt>.bts{animation-delay:.18s}
 .anima .entra{opacity:0;transform:translateY(30px)}
 .anima .entra.visto{opacity:1;transform:none;transition:opacity .9s var(--e) calc(var(--i,0)*80ms),transform 1.1s var(--e) calc(var(--i,0)*80ms)}
 .pl{display:inline-block}.anima h2 .pl{opacity:0;transform:translateY(.55em) rotate(2deg);transform-origin:0 100%}.anima h2.visto .pl{opacity:1;transform:none;transition:opacity .8s var(--e) calc(var(--i)*55ms),transform 1s var(--e) calc(var(--i)*55ms)}
