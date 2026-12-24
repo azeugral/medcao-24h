@@ -64,7 +64,16 @@ $$('[data-serv]').forEach(a => a.addEventListener('click', () => { const r = $(`
 if ('IntersectionObserver' in window && !calmo) {
   raiz.classList.add('anima');
   const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.cab,.s,.sinais,.duo,.equipe article,.duo2>*').forEach(e => { e.classList.add('entra'); o.observe(e); });
+  const ve = (e, i) => { e.classList.add('entra'); e.style.setProperty('--i', i); o.observe(e); };
+  $$('main h2').forEach(h => {
+    h.innerHTML = h.textContent.trim().split(/\s+/).map((p, i) => `<span class="pl" style="--i:${i}">${p}</span>`).join(' ');
+    o.observe(h);
+  });
+  ['.cab p', '.serv .s', '.sinais li', '.ter>div', '.ind li', '.equipe article', '.vozes>*', '.passos li', '#form', '.onde-t>:not(h2)', '.faq details', '.sec .wrap>.bts', '.fatos li'].forEach(q => {
+    const l = $$(q), por = q === '.serv .s' ? 2 : 6;
+    l.forEach(e => ve(e, [...e.parentElement.children].filter(x => l.includes(x)).indexOf(e) % por));
+  });
+  $$('.foto').forEach((e, i) => { e.style.setProperty('--i', i % 2); o.observe(e); });
 }
 
 /* contato */

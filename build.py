@@ -51,8 +51,8 @@ html=f'''<!doctype html>
 <meta name="theme-color" content="#fff8ee">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple.png">
 <link rel="preload" href="fonts/m800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
-<script src="js/hora.js?v=3"></script>
+<link rel="stylesheet" href="css/site.css?v=6">
+<script src="js/hora.js?v=6"></script>
 </head><body>
 <a class="pular" href="#servicos">Ir para o conteúdo</a>
 <header class="nav" id="nav"><div class="wrap nav-in">
@@ -94,7 +94,7 @@ html=f'''<!doctype html>
 <section class="sec ceu" id="fisio"><div class="wrap">
  <div class="cab"><h2>Voltar a andar, correr e brincar</h2><p>A Fisio Care Pet, rede especializada em reabilitação animal, tem um centro completo dentro da MedCão 24h.</p></div>
  <div class="duo">
-  <div class="fotos"><img src="img/fisio2.webp" alt="Profissional da Fisio Care Pet operando o equipamento de hidroterapia" width="800" height="1000"><img src="img/fisio1.webp" alt="Esteira aquática do centro de reabilitação" width="800" height="1000"></div>
+  <div class="fotos"><div class="foto"><img src="img/fisio2.webp" alt="Profissional da Fisio Care Pet operando o equipamento de hidroterapia" width="800" height="1000"></div><div class="foto"><img src="img/fisio1.webp" alt="Esteira aquática do centro de reabilitação" width="800" height="1000"></div></div>
   <dl class="ter">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in TER)}</dl>
  </div>
  <ul class="ind" aria-label="Indicações">{li(IND)}</ul>
@@ -104,15 +104,15 @@ html=f'''<!doctype html>
 <section class="sec" id="equipe"><div class="wrap">
  <div class="cab"><h2>Quem vai cuidar do seu pet</h2><p>Dois veterinários que você vai conhecer pelo nome.</p></div>
  <div class="equipe">
-  <article><div class="ret r1"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1100" height="1100"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário à frente da MedCão</p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
-  <article><div class="ret r2"><img src="img/julia.webp" alt="Dra. Júlia Nocete sorrindo com um cachorro no colo" width="1100" height="1100"></div><h3>Dra. Júlia Nocete</h3><p class="cargo">Médica-veterinária, CRMV-SP 52.854</p><p>Formada pela UniFAJ em 2020, com experiência em clínica geral de cães e gatos.</p></article>
+  <article><div class="ret foto"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1200" height="1380"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário à frente da MedCão</p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
+  <article><div class="ret foto"><img src="img/julia.webp" alt="Dra. Júlia Nocete sorrindo com um cachorro no colo" width="1200" height="1380"></div><h3>Dra. Júlia Nocete</h3><p class="cargo">Médica-veterinária, CRMV-SP 52.854</p><p>Formada pela UniFAJ em 2020, com experiência em clínica geral de cães e gatos.</p></article>
  </div>
  <div class="vozes"><h3>Quem já é paciente do Dr. Pabulo</h3><blockquote>Clínica excelente, veterinário Pabulo um grande profissional, super recomendo</blockquote><blockquote>Ótimos profissionais, e um ambiente aconchegante</blockquote><blockquote>Dr Pabulo e Dra Viviani sempre cuidaram das minhas crianças com amor.</blockquote><p>Avaliações no Google da MedCão Saúde Animal.</p></div>
 </div></section>
 
 <section class="sec pessego" id="marcar"><div class="wrap duo2">
  <div class="agenda-t"><h2>Agende o atendimento</h2>
- <ol class="passos"><li><b>Conte sobre o pet</b><span>Quem é o paciente e do que ele precisa.</span></li><li><b>Envie pelo WhatsApp</b><span>A mensagem já sai pronta, é só tocar em enviar.</span></li><li><b>Receba o horário</b><span>A equipe confirma na mesma conversa.</span></li></ol><img src="img/pabulo-gato.webp" alt="Dr. Pabulo com um gato laranja no colo" width="1200" height="900"></div>
+ <ol class="passos"><li><b>Conte sobre o pet</b><span>Quem é o paciente e do que ele precisa.</span></li><li><b>Envie pelo WhatsApp</b><span>A mensagem já sai pronta, é só tocar em enviar.</span></li><li><b>Receba o horário</b><span>A equipe confirma na mesma conversa.</span></li></ol></div>
  <form id="form" novalidate>
   <div class="duas"><label>Seu nome<input name="nome" autocomplete="name" required><small class="erro" hidden>Escreva seu nome.</small></label>
   <label>Nome do pet<input name="pet" autocomplete="off" required><small class="erro" hidden>Escreva o nome do pet.</small></label></div>
@@ -144,6 +144,6 @@ html=f'''<!doctype html>
  <p class="assina">Prévia de apresentação. Ainda não é o site oficial da clínica.<br>Site por <a href="https://lrgz.com.br">L R G Z</a></p>
 </div></footer>
 <div class="barra" id="barra"><a class="bt cta" href="#marcar">Agendar</a><a class="bt claro" href="{MAPS}" target="_blank" rel="noopener">Como chegar</a></div>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=6"></script>
 </body></html>'''
 open('index.html','w',encoding='utf-8').write(html)
