@@ -36,7 +36,7 @@ DUV=[("A clínica funciona de madrugada?","Sim. O pronto atendimento é 24 horas
 def radios(name,opts,sel=None):
     return ''.join(f'<label class="chip"><input type="radio" name="{name}" value="{o}"{" checked" if o==sel else ""}><span>{o}</span></label>' for o in opts)
 def li(x):return ''.join(f'<li>{i}</li>' for i in x)
-cards=''.join(f'''<article class="s s-{c}" id="s-{k}"><div class="s-i"><img src="img/s-{k}.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+cards=''.join(f'''<article class="s s-{c}" id="s-{k}"><div class="s-i"><img src="img/s-{k}.webp" alt="" width="900" height="900"></div>
 <div class="s-t"><h3>{t}</h3><p>{d}</p><button class="ver" type="button" aria-haspopup="dialog" aria-label="Detalhes: {t}">Detalhes</button><div class="mais"><ul>{li(l)}</ul><p class="traga"><b>No dia</b> {tr}</p></div>
 {'<a class="lk" href="'+MAPS+'" target="_blank" rel="noopener">Traçar rota</a>' if k=='pronto' else f'<a class="lk" href="#marcar" data-serv="{v}">Agendar<span> {t.split(" e ")[0].lower()}</span></a>'}</div></article>''' for k,t,v,c,d,l,tr in SERV)
 html=f'''<!doctype html>
@@ -94,7 +94,7 @@ html=f'''<!doctype html>
 <section class="sec ceu" id="fisio"><div class="wrap">
  <div class="cab"><h2>Voltar a andar, correr e brincar</h2><p>A Fisio Care Pet, rede especializada em reabilitação animal, tem um centro completo dentro da MedCão 24h.</p></div>
  <div class="duo">
-  <div class="fotos"><div class="foto"><img src="img/fisio2.webp" alt="Profissional da Fisio Care Pet operando o equipamento de hidroterapia" width="800" height="1000" loading="lazy" decoding="async"></div><div class="foto"><img src="img/fisio1.webp" alt="Esteira aquática do centro de reabilitação" width="800" height="1000" loading="lazy" decoding="async"></div></div>
+  <div class="fotos"><div class="foto"><img src="img/fisio2.webp" alt="Profissional da Fisio Care Pet operando o equipamento de hidroterapia" width="800" height="1000"></div><div class="foto"><img src="img/fisio1.webp" alt="Esteira aquática do centro de reabilitação" width="800" height="1000"></div></div>
   <dl class="ter">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in TER)}</dl>
  </div>
  <ul class="ind" aria-label="Indicações">{li(IND)}</ul>
@@ -104,8 +104,8 @@ html=f'''<!doctype html>
 <section class="sec" id="equipe"><div class="wrap">
  <div class="cab"><h2>Quem vai cuidar do seu pet</h2><p>Dois veterinários que você vai conhecer pelo nome.</p></div>
  <div class="equipe">
-  <article><div class="ret foto"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1200" height="1380" loading="lazy" decoding="async"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário, <span class="junto">CRMV-SP 30.240</span></p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
-  <article><div class="ret foto"><img src="img/julia.webp" alt="Dra. Júlia Nocete sorrindo com um cachorro no colo" width="1200" height="1380" loading="lazy" decoding="async"></div><h3>Dra. Júlia Nocete</h3><p class="cargo">Médica-veterinária, <span class="junto">CRMV-SP 52.854</span></p><p>Formada pela UniFAJ em 2020, com experiência em clínica geral de cães e gatos.</p></article>
+  <article><div class="ret foto"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1200" height="1380"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário, <span class="junto">CRMV-SP 30.240</span></p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
+  <article><div class="ret foto"><img src="img/julia.webp" alt="Dra. Júlia Nocete sorrindo com um cachorro no colo" width="1200" height="1380"></div><h3>Dra. Júlia Nocete</h3><p class="cargo">Médica-veterinária, <span class="junto">CRMV-SP 52.854</span></p><p>Formada pela UniFAJ em 2020, com experiência em clínica geral de cães e gatos.</p></article>
  </div>
  <div class="vozes"><h3>Quem já é paciente do Dr. Pabulo</h3><blockquote>Clínica excelente, veterinário Pabulo um grande profissional, super recomendo</blockquote><blockquote>Ótimos profissionais, e um ambiente aconchegante</blockquote><blockquote>Dr Pabulo e Dra Viviani sempre cuidaram das minhas crianças com amor.</blockquote><p>Avaliações no Google da MedCão Saúde Animal.</p></div>
 </div></section>
