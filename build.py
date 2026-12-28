@@ -36,8 +36,8 @@ DUV=[("A clínica funciona de madrugada?","Sim. O pronto atendimento é 24 horas
 def radios(name,opts,sel=None):
     return ''.join(f'<label class="chip"><input type="radio" name="{name}" value="{o}"{" checked" if o==sel else ""}><span>{o}</span></label>' for o in opts)
 def li(x):return ''.join(f'<li>{i}</li>' for i in x)
-cards=''.join(f'''<article class="s s-{c}" id="s-{k}"><div class="s-i"><img src="img/s-{k}.webp" alt="" width="900" height="900"></div>
-<div class="s-t"><h3>{t}</h3><p>{d}</p><details class="mais" open><summary>Detalhes</summary><ul>{li(l)}</ul><p class="traga"><b>No dia</b> {tr}</p></details>
+cards=''.join(f'''<article class="s s-{c}" id="s-{k}"><div class="s-i"><img src="img/s-{k}.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+<div class="s-t"><h3>{t}</h3><p>{d}</p><button class="ver" type="button" aria-haspopup="dialog" aria-label="Detalhes: {t}">Detalhes</button><div class="mais"><ul>{li(l)}</ul><p class="traga"><b>No dia</b> {tr}</p></div>
 {'<a class="lk" href="'+MAPS+'" target="_blank" rel="noopener">Traçar rota</a>' if k=='pronto' else f'<a class="lk" href="#marcar" data-serv="{v}">Agendar<span> {t.split(" e ")[0].lower()}</span></a>'}</div></article>''' for k,t,v,c,d,l,tr in SERV)
 html=f'''<!doctype html>
 <html lang="pt-BR"><head>
@@ -51,8 +51,8 @@ html=f'''<!doctype html>
 <meta name="theme-color" content="#fff8ee">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple.png">
 <link rel="preload" href="fonts/m800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=10">
-<script src="js/hora.js?v=10"></script>
+<link rel="stylesheet" href="css/site.css?v=11">
+<script src="js/hora.js?v=11"></script>
 </head><body>
 <a class="pular" href="#servicos">Ir para o conteúdo</a>
 <header class="nav" id="nav"><div class="wrap nav-in">
@@ -94,7 +94,7 @@ html=f'''<!doctype html>
 <section class="sec ceu" id="fisio"><div class="wrap">
  <div class="cab"><h2>Voltar a andar, correr e brincar</h2><p>A Fisio Care Pet, rede especializada em reabilitação animal, tem um centro completo dentro da MedCão 24h.</p></div>
  <div class="duo">
-  <div class="fotos"><div class="foto"><img src="img/fisio2.webp" alt="Profissional da Fisio Care Pet operando o equipamento de hidroterapia" width="800" height="1000"></div><div class="foto"><img src="img/fisio1.webp" alt="Esteira aquática do centro de reabilitação" width="800" height="1000"></div></div>
+  <div class="fotos"><div class="foto"><img src="img/fisio2.webp" alt="Profissional da Fisio Care Pet operando o equipamento de hidroterapia" width="800" height="1000" loading="lazy" decoding="async"></div><div class="foto"><img src="img/fisio1.webp" alt="Esteira aquática do centro de reabilitação" width="800" height="1000" loading="lazy" decoding="async"></div></div>
   <dl class="ter">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in TER)}</dl>
  </div>
  <ul class="ind" aria-label="Indicações">{li(IND)}</ul>
@@ -104,8 +104,8 @@ html=f'''<!doctype html>
 <section class="sec" id="equipe"><div class="wrap">
  <div class="cab"><h2>Quem vai cuidar do seu pet</h2><p>Dois veterinários que você vai conhecer pelo nome.</p></div>
  <div class="equipe">
-  <article><div class="ret foto"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1200" height="1380"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário, CRMV-SP 30.240</p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
-  <article><div class="ret foto"><img src="img/julia.webp" alt="Dra. Júlia Nocete sorrindo com um cachorro no colo" width="1200" height="1380"></div><h3>Dra. Júlia Nocete</h3><p class="cargo">Médica-veterinária, CRMV-SP 52.854</p><p>Formada pela UniFAJ em 2020, com experiência em clínica geral de cães e gatos.</p></article>
+  <article><div class="ret foto"><img src="img/pabulo.webp" alt="Dr. Pabulo Mantovani, de jaleco branco e braços cruzados" width="1200" height="1380" loading="lazy" decoding="async"></div><h3>Dr. Pabulo Mantovani</h3><p class="cargo">Médico-veterinário, <span class="junto">CRMV-SP 30.240</span></p><p>“A MedCão nasceu do meu trabalho e da vontade de oferecer um atendimento veterinário cada vez mais completo aos nossos pacientes.”</p></article>
+  <article><div class="ret foto"><img src="img/julia.webp" alt="Dra. Júlia Nocete sorrindo com um cachorro no colo" width="1200" height="1380" loading="lazy" decoding="async"></div><h3>Dra. Júlia Nocete</h3><p class="cargo">Médica-veterinária, <span class="junto">CRMV-SP 52.854</span></p><p>Formada pela UniFAJ em 2020, com experiência em clínica geral de cães e gatos.</p></article>
  </div>
  <div class="vozes"><h3>Quem já é paciente do Dr. Pabulo</h3><blockquote>Clínica excelente, veterinário Pabulo um grande profissional, super recomendo</blockquote><blockquote>Ótimos profissionais, e um ambiente aconchegante</blockquote><blockquote>Dr Pabulo e Dra Viviani sempre cuidaram das minhas crianças com amor.</blockquote><p>Avaliações no Google da MedCão Saúde Animal.</p></div>
 </div></section>
@@ -118,7 +118,7 @@ html=f'''<!doctype html>
   <label>Nome do pet<input name="pet" autocomplete="off" required><small class="erro" hidden>Escreva o nome do pet.</small></label></div>
   <fieldset><legend>Quem é o paciente</legend><div class="chips tres">{radios('especie',['Cachorro','Gato','Outro'],'Cachorro')}</div></fieldset>
   <fieldset><legend>Do que precisa</legend><div class="chips">{radios('servico',['Consulta','Exame','Cirurgia','Internação','Fisioterapia','Outro'],'Consulta')}</div></fieldset>
-  <div class="duas"><label>Data desejada<input type="date" name="data"></label>
+  <div class="duas"><label>Data desejada<input type="date" name="data"><small class="erro" hidden>Escolha de hoje em diante.</small></label>
   <label>Período<select name="periodo"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Madrugada</option></select></label></div>
   <label>O que está acontecendo<textarea name="msg" rows="3"></textarea></label>
   <button class="bt cta g" type="submit" id="enviar">Enviar pelo WhatsApp</button>
@@ -126,14 +126,14 @@ html=f'''<!doctype html>
 </div></section>
 
 <section class="onde" id="onde">
- <div class="onde-t"><h2>Rua Dona Margarida, 162</h2><p>Centro, Santa Bárbara d’Oeste, SP<br>Em frente ao DAE, na rua da Atlética Academia</p>
+ <div class="onde-t"><h2>Rua Dona Margarida, 162</h2><p><span class="linha-e">Centro, Santa Bárbara d’Oeste, SP</span><span class="linha-e">Em frente ao DAE, na rua da Atlética Academia</span></p>
  <dl><div><dt>Funcionamento</dt><dd>24 horas, todos os dias</dd></div><div><dt>WhatsApp</dt><dd><a id="zap" href="#marcar">(19) 98221-4298</a></dd></div></dl>
  <div class="bts"><a class="bt cta g" href="{MAPS}" target="_blank" rel="noopener">Traçar rota</a></div></div>
- <iframe title="Mapa até a MedCão 24h" src="https://www.google.com/maps?q=-22.7510122,-47.4115085&z=17&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+ <iframe loading="lazy" title="Mapa até a MedCão 24h" src="https://www.google.com/maps?q=-22.7510122,-47.4115085&z=17&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </section>
 
 <section class="sec" id="duvidas"><div class="wrap">
- <div class="cab"><h2>Dúvidas comuns</h2><p>Não achou a sua? Mande uma mensagem no WhatsApp.</p></div>
+ <div class="cab"><h2>Dúvidas comuns</h2><p>Não achou a sua? <a id="zap-d" href="#marcar">Mande uma mensagem no WhatsApp</a>.</p></div>
  <div class="faq">{''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a,b in DUV)}</div>
 </div></section>
 </main>
@@ -144,6 +144,7 @@ html=f'''<!doctype html>
  <p class="assina">Prévia de apresentação. Ainda não é o site oficial da clínica.<br>Site por <a href="https://lrgz.com.br">L R G Z</a></p>
 </div></footer>
 <div class="barra" id="barra"><a class="bt cta" href="#marcar">Agendar</a><a class="bt claro" href="{MAPS}" target="_blank" rel="noopener">Como chegar</a></div>
-<script src="js/main.js?v=10"></script>
+<dialog class="folha" id="folha" aria-labelledby="folha-t"><button class="fecha" type="button" aria-label="Fechar detalhes"></button><div class="folha-in"></div></dialog>
+<script src="js/main.js?v=11"></script>
 </body></html>'''
 open('index.html','w',encoding='utf-8').write(html)

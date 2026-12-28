@@ -1,5 +1,7 @@
 /* Hora do dia: usa o relógio do visitante e o nascer/pôr do sol de Santa Bárbara d'Oeste na data de hoje.
    Para conferir um horário específico: ?h=19:10 */
+/* o painel de detalhes só entra onde o navegador tem <dialog>; sem ele, a lista fica aberta no cartão */
+if (window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) document.documentElement.classList.add('painel');
 window.HORA = (() => {
   const q = new URLSearchParams(location.search).get('h');
   const agora = () => {

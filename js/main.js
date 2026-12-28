@@ -36,6 +36,7 @@ const abre = v => { menu.hidden = !v; mb.setAttribute('aria-expanded', v); mb.se
 mb.addEventListener('click', () => abre(menu.hidden));
 menu.addEventListener('click', e => e.target.closest('a') && abre(false));
 addEventListener('keydown', e => e.key === 'Escape' && abre(false));
+addEventListener('click', e => menu.hidden || nav.contains(e.target) || abre(false));
 const rolo = () => {
   const passou = scrollY > innerHeight * .8, r = $('#marcar').getBoundingClientRect(), p = $('footer').getBoundingClientRect();
   nav.classList.toggle('on', scrollY > 8);
@@ -43,9 +44,26 @@ const rolo = () => {
 };
 addEventListener('scroll', rolo, { passive: true }); rolo();
 
-/* serviços: abertos no computador, recolhidos no celular */
-if (matchMedia('(max-width:760px)').matches) $$('.mais').forEach(d => d.open = false);
-$$('[data-serv]').forEach(a => a.addEventListener('click', () => { const r = $(`[name=servico][value="${a.dataset.serv}"]`); if (r) r.checked = true; }));
+/* serviços: lista aberta no computador; no celular abre num painel por cima, sem mexer na grade */
+const folha = $('#folha');
+if (raiz.classList.contains('painel')) {
+  const fecha = () => { raiz.classList.remove('preso'); if (folha.open) folha.close(); };
+  $$('.ver').forEach(b => b.addEventListener('click', () => {
+    const s = b.closest('.s'), c = s.cloneNode(true), dentro = $('.folha-in');
+    const lk = c.querySelector('.lk'); lk.className = 'bt cta g'; lk.textContent = lk.textContent.trim();
+    c.querySelector('h3').id = 'folha-t';
+    dentro.replaceChildren(c.querySelector('h3'), c.querySelector('.s-t>p'), c.querySelector('.mais'), lk);
+    if (lk.dataset.serv) lk.addEventListener('click', () => { marca(lk); fecha(); });
+    folha.className = 'folha ' + [...s.classList].find(x => x.startsWith('s-'));
+    raiz.classList.add('preso'); folha.showModal(); folha.scrollTop = 0;
+  }));
+  $('.fecha').addEventListener('click', fecha);
+  folha.addEventListener('click', e => e.target === folha && fecha());
+  folha.addEventListener('close', fecha);
+  matchMedia('(max-width:760px)').addEventListener('change', e => e.matches || fecha());
+}
+function marca(a) { const r = $(`[name=servico][value="${a.dataset.serv}"]`); if (r) r.checked = true; }
+$$('[data-serv]').forEach(a => a.addEventListener('click', () => marca(a)));
 
 /* entradas */
 if ('IntersectionObserver' in window && !calmo) {
@@ -64,7 +82,7 @@ if ('IntersectionObserver' in window && !calmo) {
 }
 
 /* contato */
-$('#zap').href = zap('Olá, MedCão 24h!'); $('#zap').target = '_blank'; $('#zap').rel = 'noopener';
+['#zap', '#zap-d'].forEach(s => Object.assign($(s), { href: zap('Olá, MedCão 24h!'), target: '_blank', rel: 'noopener' }));
 Object.assign($('#zap-u'), { href: zap('Olá, MedCão 24h! Estou levando meu pet para o pronto atendimento agora.'), target: '_blank', rel: 'noopener' });
 const form = $('#form'), hoje = new Date();
 form.elements.data.min = new Date(hoje - hoje.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -75,6 +93,8 @@ form.addEventListener('submit', e => {
     const c = form.elements[n], vazio = !c.value.trim();
     c.parentElement.querySelector('.erro').hidden = !vazio; c.setAttribute('aria-invalid', vazio); if (vazio) ruim ??= c;
   });
+  const c = form.elements.data, velha = c.validity.rangeUnderflow || c.validity.badInput;
+  c.parentElement.querySelector('.erro').hidden = !velha; c.setAttribute('aria-invalid', velha); if (velha) ruim ??= c;
   if (ruim) return ruim.focus();
   const data = d.data ? d.data.split('-').reverse().join('/') : 'a combinar';
   window.open(zap([`Olá, MedCão 24h! Sou *${d.nome.trim()}* e quero agendar um atendimento.`, `*Pet:* ${d.pet.trim()} (${d.especie})`, `*Atendimento:* ${d.servico}`,
